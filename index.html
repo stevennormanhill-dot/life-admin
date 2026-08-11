@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f6f4ef">
+
+    <title>Life Admin</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background: #f6f4ef;
+            color: #292929;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 650px;
+            margin: auto;
+            padding: 24px 18px 100px;
+        }
+
+        /* HEADER */
+
+        header {
+            padding: 10px 2px 28px;
+        }
+
+        .greeting {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 34px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            margin-top: 7px;
+            color: #777;
+            font-size: 16px;
+        }
+
+        /* SUMMARY */
+
+        .summary {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 28px;
+
+            box-shadow:
+                0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .summary-number {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .summary-text {
+            color: #777;
+            font-size: 15px;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #777;
+
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+
+            margin:
+                0 0 12px 3px;
+        }
+
+        /* TASK CARD */
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+
+            padding: 18px;
+
+            margin-bottom: 12px;
+
+            box-shadow:
+                0 3px 16px rgba(0,0,0,0.04);
+        }
+
+        .task-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .task-main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .task-name {
+            font-size: 17px;
+            font-weight: 650;
+
+            word-wrap: break-word;
+        }
+
+        .task-date {
+            margin-top: 5px;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+        .category {
+            display: inline-block;
+
+            margin-top: 9px;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            background: #f0efeb;
+
+            color: #777;
+
+            font-size: 12px;
+        }
+
+        /* STATUS */
+
+        .status {
+            flex-shrink: 0;
+
+            padding: 7px 9px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .urgent {
+            background: #f7dddd;
+            color: #9b2c2c;
+        }
+
+        .soon {
+            background: #f7ecd3;
+            color: #876216;
+        }
+
+        .later {
+            background: #dfeee3;
+            color: #356044;
+        }
+
+        .done {
+            background: #e8e8e8;
+            color: #777;
+        }
+
+        /* ACTIONS */
+
+        .actions {
+            display: flex;
+            gap: 8px;
+
+            margin-top: 15px;
+        }
+
+        .action-button {
+            flex: 1;
+
+            border: none;
+
+            border-radius: 11px;
+
+            padding: 11px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            background: #f0efeb;
+            color: #555;
+        }
+
+        .complete-button {
+            background: #e2eee5;
+            color: #356044;
+        }
+
+        .delete-button {
+            flex: 0 0 70px;
+
+            background: #f7dddd;
+            color: #9b2c2c;
+        }
+
+        .action-button:active {
+            transform: scale(0.98);
+        }
+
+        /* FORM */
+
+        .form {
+            display: none;
+
+            background: #ffffff;
+
+            border-radius: 22px;
+
+            padding: 22px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .form.visible {
+            display: block;
+        }
+
+        label {
+            display: block;
+
+            font-size: 14px;
+            font-weight: 650;
+
+            margin-bottom: 7px;
+        }
+
+        input,
+        select {
+            width: 100%;
+
+            border: 1px solid #ddd;
+
+            border-radius: 12px;
+
+            padding: 14px;
+
+            margin-bottom: 18px;
+
+            background: #fff;
+
+            color: #292929;
+
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #999;
+        }
+
+        .save-button {
+            width: 100%;
+
+            border: none;
+
+            border-radius: 13px;
+
+            padding: 15px;
+
+            background: #292929;
+
+            color: white;
+
+            font-weight: 650;
+
+            cursor: pointer;
+        }
+
+        /* ADD BUTTON */
+
+        .add-button {
+            position: fixed;
+
+            left: 50%;
+
+            bottom: 22px;
+
+            transform: translateX(-50%);
+
+            width: calc(100% - 36px);
+
+            max-width: 614px;
+
+            border: none;
+
+            border-radius: 17px;
+
+            padding: 16px;
+
+            background: #292929;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 650;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .add-button:active {
+            transform:
+                translateX(-50%)
+                scale(0.98);
+        }
+
+        /* EMPTY */
+
+        .empty {
+            background: #ffffff;
+
+            border-radius: 20px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: #888;
+
+            margin-bottom: 15px;
+        }
+
+        /* COMPLETED */
+
+        .completed {
+            opacity: 0.55;
+        }
+
+        .completed .task-name {
+            text-decoration: line-through;
+        }
+
+        /* DESKTOP */
+
+        @media (min-width: 700px) {
+
+            .app {
+                padding-top: 45px;
+            }
+
+            .add-button {
+                position: static;
+
+                transform: none;
+
+                width: 100%;
+
+                max-width: none;
+
+                margin-top: 20px;
+
+                box-shadow: none;
+            }
+
+            .add-button:active {
+                transform: scale(0.98);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+
+        <div class="greeting">
+            Your life, a little simpler.
+        </div>
+
+        <h1>Life Admin</h1>
+
+        <div class="subtitle">
+            Don't let important things catch you out.
+        </div>
+
+    </header>
+
+
+    <div id="summary" class="summary">
+    </div>
+
+
+    <div id="form" class="form">
+
+        <label for="task">
+            What do you need to remember?
+        </label>
+
+        <input
+            id="task"
+            type="text"
+            placeholder="e.g. Book MOT"
+        >
+
+
+        <label for="date">
+            When is it due?
+        </label>
+
+        <input
+            id="date"
+            type="date"
+        >
+
+
+        <label for="category">
+            Category
+        </label>
+
+        <select id="category">
+
+            <option value="Other">
+                Other
+            </option>
+
+            <option value="Home">
+                Home
+            </option>
+
+            <option value="Money">
+                Money
+            </option>
+
+            <option value="Car">
+                Car
+            </option>
+
+            <option value="Health">
+                Health
+            </option>
+
+            <option value="Documents">
+                Documents
+            </option>
+
+            <option value="Appointments">
+                Appointments
+            </option>
+
+            <option value="Shopping">
+                Shopping
+            </option>
+
+        </select>
+
+
+        <button
+            class="save-button"
+            onclick="addTask()"
+        >
+            Save reminder
+        </button>
+
+    </div>
+
+
+    <div class="section-title">
+        Coming up
+    </div>
+
+
+    <div id="tasks">
+    </div>
+
+
+    <div class="section-title">
+        Completed
+    </div>
+
+
+    <div id="completed">
+    </div>
+
+
+    <button
+        class="add-button"
+        onclick="showForm()"
+    >
+        + Add something
+    </button>
+
+</div>
+
+
+<script>
+
+let tasks =
+    JSON.parse(
+        localStorage.getItem(
+            "lifeAdminTasks"
+        )
+    ) || [];
+
+
+function saveTasks() {
+
+    localStorage.setItem(
+        "lifeAdminTasks",
+        JSON.stringify(tasks)
+    );
+
+}
+
+
+function showForm() {
+
+    document
+        .getElementById("form")
+        .classList.add("visible");
+
+    document
+        .getElementById("task")
+        .focus();
+
+}
+
+
+function addTask() {
+
+    const name =
+        document
+            .getElementById("task")
+            .value
+            .trim();
+
+    const date =
+        document
+            .getElementById("date")
+            .value;
+
+    const category =
+        document
+            .getElementById("category")
+            .value;
+
+
+    if (!name || !date) {
+
+        alert(
+            "Please enter a task and a date."
+        );
+
+        return;
+
+    }
+
+
+    tasks.push({
+
+        name: name,
+
+        date: date,
+
+        category: category,
+
+        completed: false
+
+    });
+
+
+    saveTasks();
+
+
+    document
+        .getElementById("task")
+        .value = "";
+
+    document
+        .getElementById("date")
+        .value = "";
+
+
+    document
+        .getElementById("form")
+        .classList.remove("visible");
+
+
+    displayTasks();
+
+}
+
+
+function completeTask(index) {
+
+    tasks[index].completed =
+        !tasks[index].completed;
+
+    saveTasks();
+
+    displayTasks();
+
+}
+
+
+function deleteTask(index) {
+
+    if (
+        confirm(
+            "Delete this reminder?"
+        )
+    ) {
+
+        tasks.splice(index, 1);
+
+        saveTasks();
+
+        displayTasks();
+
+    }
+
+}
+
+
+function daysRemaining(date) {
+
+    const today =
+        new Date();
+
+    today.setHours(
+        0, 0, 0, 0
+    );
+
+
+    const due =
+        new Date(date);
+
+    due.setHours(
+        0, 0, 0, 0
+    );
+
+
+    return Math.ceil(
+        (due - today) /
+        (1000 * 60 * 60 * 24)
+    );
+
+}
+
+
+function statusFor(days) {
+
+    if (days < 0) {
+
+        return {
+            className: "urgent",
+            text: "Overdue"
+        };
+
+    }
+
+
+    if (days === 0) {
+
+        return {
+            className: "urgent",
+            text: "Today"
+        };
+
+    }
+
+
+    if (days === 1) {
+
+        return {
+            className: "urgent",
+            text: "Tomorrow"
+        };
+
+    }
+
+
+    if (days <= 7) {
+
+        return {
+            className: "urgent",
+            text: days + " days"
+        };
+
+    }
+
+
+    if (days <= 30) {
+
+        return {
+            className: "soon",
+            text: days + " days"
+        };
+
+    }
+
+
+    return {
+        className: "later",
+        text: days + " days"
+    };
+
+}
+
+
+function formatDate(date) {
+
+    return new Date(
+        date
+    ).toLocaleDateString(
+        "en-GB",
+        {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+function taskHTML(
+    task,
+    index
+) {
+
+    const days =
+        daysRemaining(
+            task.date
+        );
+
+
+    const status =
+        statusFor(days);
+
+
+    return `
+
+        <div class="card
+            ${task.completed
+                ? "completed"
+                : ""}">
+
+            <div class="task-top">
+
+                <div class="task-main">
+
+                    <div class="task-name">
+                        ${task.name}
+                    </div>
+
+                    <div class="task-date">
+                        Due
+                        ${formatDate(task.date)}
+                    </div>
+
+                    <span class="category">
+                        ${task.category}
+                    </span>
+
+                </div>
+
+
+                <span class="status
+                    ${task.completed
+                        ? "done"
+                        : status.className}">
+
+                    ${task.completed
+                        ? "Done"
+                        : status.text}
+
+                </span>
+
+            </div>
+
+
+            <div class="actions">
+
+                <button
+                    class="action-button
+                        complete-button"
+                    onclick="
+                        completeTask(${index})
+                    "
+                >
+
+                    ${task.completed
+                        ? "Undo"
+                        : "✓ Complete"}
+
+                </button>
+
+
+                <button
+                    class="action-button
+                        delete-button"
+                    onclick="
+                        deleteTask(${index})
+                    "
+                >
+                    Delete
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+function displayTasks() {
+
+    const active =
+        document
+            .getElementById("tasks");
+
+
+    const completed =
+        document
+            .getElementById("completed");
+
+
+    const summary =
+        document
+            .getElementById("summary");
+
+
+    active.innerHTML = "";
+
+    completed.innerHTML = "";
+
+
+    const activeTasks =
+        tasks
+            .filter(
+                task =>
+                    !task.completed
+            )
+            .sort(
+                (a, b) =>
+                    new Date(a.date) -
+                    new Date(b.date)
+            );
+
+
+    const completedTasks =
+        tasks.filter(
+            task =>
+                task.completed
+        );
+
+
+    const urgent =
+        activeTasks.filter(
+            task =>
+                daysRemaining(
+                    task.date
+                ) <= 7
+        ).length;
+
+
+    if (urgent === 0) {
+
+        summary.innerHTML = `
+
+            <div class="summary-number">
+                You're on top of things.
+            </div>
+
+            <div class="summary-text">
+                Nothing urgent right now.
+            </div>
+
+        `;
+
+    } else {
+
+        summary.innerHTML = `
+
+            <div class="summary-number">
+                ${urgent}
+                thing${urgent === 1
+                    ? ""
+                    : "s"}
+                need${urgent === 1
+                    ? "s"
+                    : ""} your attention.
+            </div>
+
+            <div class="summary-text">
+                Here's what you should keep an eye on.
+            </div>
+
+        `;
+
+    }
+
+
+    if (
+        activeTasks.length === 0
+    ) {
+
+        active.innerHTML =
+            `<div class="empty">
+                Nothing coming up.
+            </div>`;
+
+    } else {
+
+        activeTasks.forEach(
+            task => {
+
+                const index =
+                    tasks.indexOf(
+                        task
+                    );
+
+                active.innerHTML +=
+                    taskHTML(
+                        task,
+                        index
+                    );
+
+            }
+        );
+
+    }
+
+
+    if (
+        completedTasks.length === 0
+    ) {
+
+        completed.innerHTML =
+            `<div class="empty">
+                Nothing completed yet.
+            </div>`;
+
+    } else {
+
+        completedTasks.forEach(
+            task => {
+
+                const index =
+                    tasks.indexOf(
+                        task
+                    );
+
+                completed.innerHTML +=
+                    taskHTML(
+                        task,
+                        index
+                    );
+
+            }
+        );
+
+    }
+
+}
+
+
+displayTasks();
+
+</script>
+
+</body>
+</html>
